@@ -1,0 +1,25 @@
+title: Winos 4.0 Loader Temp Driver Staging (.Qt5Xml) and Public Hidden Directory Creation
+id: 4d80e9b3-5c21-4e77-b091-1f58c732d904
+status: experimental
+description: Detects creation of temporary encrypted driver staging files (.Qt5Xml) in AppData\Local\Temp by executables running under C:\Users\Public\, or staging of files into C:\Users\Public\@@@* directories.
+author: h4dh3s
+date: 2026-12-27
+modified: 2026-12-27
+tags:
+    - attack.stealth
+    - attack.t1027
+    - attack.t1564.001
+logsource:
+    category: file_event
+    product: windows
+detection:
+    sel_qt5xml_drop:
+        Image|startswith: 'C:\Users\Public\'
+        TargetFilename|contains: '\AppData\Local\Temp\'
+        TargetFilename|endswith: '.Qt5Xml'
+    sel_public_at_stage:
+        TargetFilename|startswith: 'C:\Users\Public\@@@'
+    condition: sel_qt5xml_drop or sel_public_at_stage
+falsepositives:
+    - None expected.
+level: high

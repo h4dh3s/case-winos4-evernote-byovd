@@ -1,0 +1,25 @@
+# OS & Office temporary/lock files
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Never commit raw malware samples or forensic evidence dumps
+*.exe
+*.dll
+*.sys
+*.bin
+*.img
+*.iso
+*.zip
+*.7z
+*.rar
+*.vmem
+*.vmem.zst
+*.vmsn
+*.evtx
+*.pcap
+*.pcapng
+*.pml
+*.dmp
+*.shc

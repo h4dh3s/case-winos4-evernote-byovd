@@ -1,0 +1,34 @@
+title: Suspicious Kernel Mode Driver Service Installed from User Temp or Named RCFlCtrl/ardrv
+id: 3c91a7b5-12e4-4d88-8c01-9f3a2e71b502
+status: experimental
+description: Detects installation of a Windows kernel-mode driver service (System Event ID 7045) matching known BYOVD names (RCFlCtrl, ardrv) or pointing to an extensionless binary inside AppData\Local\Temp or C:\Users\Public\.
+author: h4dh3s
+date: 2026-12-27
+tags:
+    - attack.privilege-escalation
+    - attack.defense-impairment
+    - attack.persistence
+    - attack.t1543.003
+    - attack.t1068
+    - attack.t1685
+logsource:
+    product: windows
+    service: system
+detection:
+    sel_eid:
+        EventID: 7045
+        ServiceType: 'kernel mode driver'
+    sel_byovd_service_name:
+        ServiceName|contains:
+            - 'RCFlCtrl'
+            - 'ardrv'
+    sel_suspicious_path:
+        ImagePath|contains:
+            - '\AppData\Local\Temp\'
+            - 'C:\Users\Public\'
+    filter_known_tools:
+        ImagePath|endswith: '.sys'
+    condition: sel_eid and (sel_byovd_service_name or (sel_suspicious_path and not filter_known_tools))
+falsepositives:
+    - Legitimate SGA RedCastle or OPSWAT AppRemover installations.
+level: critical

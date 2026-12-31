@@ -1,0 +1,23 @@
+title: Winos 4.0 Case 1 C2 and Stage-3 Alibaba Cloud OSS DNS Queries
+id: 7a11f4c2-889d-4d6e-a512-6c30e91f8842
+status: experimental
+description: Detects DNS queries to the Case 1 custom binary C2 domain (shjwnq.cc) and the Alibaba Cloud OSS bucket serving hdsnjksdn.bat.
+author: h4dh3s
+date: 2026-12-27
+modified: 2026-12-27
+tags:
+    - attack.command-and-control
+    - attack.t1095
+    - attack.t1105
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith:
+            - 'shjwnq.cc'
+            - 'sharenlaona147258.oss-ap-northeast-1.aliyuncs.com'
+    condition: selection
+falsepositives:
+    - None expected.
+level: critical

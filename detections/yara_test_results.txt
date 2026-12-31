@@ -1,0 +1,20 @@
+YARA Detection Validation Report (Case 1 v2)
+Rule File: yara_case1_winos4_evernote_byovd.yar
+YARA Host Version: 4.5.2
+
+=== 1. Positive & Negative Sample Test (Analysis Host /usr/bin/yara) ===
+HACKTOOL_BYOVD_RCFlCtrl_Ardrv_Drivers extracted//QT5WEBENGINECORE_ardrv.sys
+HACKTOOL_BYOVD_RCFlCtrl_Ardrv_Drivers extracted//QT5WEBENGINEWIDGETS_RCFlCtrl.sys
+MAL_Winos4_Evernote_SideLoad_Loader_Dec2026 extracted//EnCRaSHreP.dll
+Note: JJHWG6500Z.exe (clean signed EvernoteTray.exe) and all 7 files in a1c169ec-c5ac-44be-873b-36e82d3e955f/ produced 0 false positives.
+
+=== 2. Windows Clean-Corpus False-Positive Test (FLARE-VM wa-analysis-ready, yara64.exe) ===
+Positive check on C:\StaticAudit:
+  HACKTOOL_BYOVD_RCFlCtrl_Ardrv_Drivers -> QT5WEBENGINECORE_ardrv.sys, QT5WEBENGINEWIDGETS_RCFlCtrl.sys
+  MAL_Winos4_Evernote_SideLoad_Loader_Dec2026 -> EnCRaSHreP.dll
+
+Clean Windows Corpus Results:
+  - C:\Windows\System32 : 16,013 files enumerated (26 OS-locked registry/WebCache files skipped -> 15,987 scanned) -> 0 false positives
+  - C:\Program Files    : 25,036 files scanned -> 0 false positives
+  - C:\Windows\SysWOW64 :  5,139 files scanned -> 0 false positives
+  - TOTAL CLEAN WINDOWS FILES SCANNED: 46,162 files -> 0 false positives (0.00% FP rate)

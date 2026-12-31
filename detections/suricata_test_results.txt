@@ -1,0 +1,34 @@
+Suricata 7.0.10 RELEASE Validation Report — Case 1 (Winos 4.0 / Evernote Side-Loading Loader)
+============================================================================================
+Engine      : Suricata 7.0.10 RELEASE (Debian 13 trixie package 1:7.0.10-1+deb13u4, offline user-space)
+Rules File  : report_v2/detections/suricata_case1_winos4.rules (4 rules)
+Target PCAP : dynamic_run3/extracted/fakenet_out/packets_20261218_100033.pcap (11,766 packets, 2,201,004 bytes)
+Syntax Test : suricata -T -> 1 rule files processed. 4 rules successfully loaded, 0 rules failed.
+Config Note : HOME_NET=[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12], EXTERNAL_NET=any (required to inspect FakeNet-NG local WinDivert redirects), checksum validation disabled (-k none).
+
+Suricata Flow/App-Layer Telemetry Parsed: {'dns': 952, 'tls': 156, 'http': 518, 'fileinfo': 598, 'alert': 418, 'flow': 1443, 'stats': 1}
+
+Alert Results by SID:
+---------------------
+  SID 2026122701: 138 alerts | MALWARE Winos4.0 Case 1 C2 Domain DNS Query (shjwnq.cc)
+             Destinations : 192.168.153.128:53=138
+             Earliest hit : 2026-12-18T10:01:21.749520+0700 192.168.153.128:57489 -> 192.168.153.128:53 (UDP)
+  SID 2026122702: 275 alerts | HUNTING Winos4.0 Suspected 16-Byte Binary C2 Handshake on Web Port
+             Destinations : 192.0.2.123:80=69, 192.0.2.123:443=69, 192.168.153.128:80=69, 192.168.153.128:443=68
+             Earliest hit : 2026-12-18T10:01:22.077797+0700 192.168.153.128:49701 -> 192.0.2.123:80 (TCP)
+  SID 2026122703:   4 alerts | MALWARE Winos4.0 Case 1 Alibaba Cloud OSS Stage-3 Bucket TLS SNI (sharenlaona147258)
+             Destinations : 192.0.2.123:443=2, 192.168.153.128:443=2
+             Earliest hit : 2026-12-18T10:02:21.296446+0700 192.168.153.128:49731 -> 192.0.2.123:443 (TCP)
+  SID 2026122704:   1 alerts | MALWARE Winos4.0 Case 1 Alibaba Cloud OSS Stage-3 Bucket DNS Query (sharenlaona147258)
+             Destinations : 192.168.153.128:53=1
+             Earliest hit : 2026-12-18T10:02:20.858926+0700 192.168.153.128:58400 -> 192.168.153.128:53 (UDP)
+
+Total Alerts Fired: 418
+
+Key Engineering Finding Caught by Real Suricata 7.0.10 Execution:
+-----------------------------------------------------------------
+1. Testing the earlier rev:2 draft of sid:2026122702 (which used `app-layer-protocol:!http; app-layer-protocol:!tls; stream_size:client,=,16;`) against the real Suricata 7.0.10 engine resulted in 0 alerts due to two engine semantics:
+   (a) On the very first 16-byte client payload packet, Suricata's app-layer parser state is still ALPROTO_UNKNOWN, which does not match `app-layer-protocol:!http` / `!tls`.
+   (b) Suricata's `stream_size:client` counter includes the 1-byte TCP SYN sequence increment, so a 16-byte client handshake has `stream_size:client = 17`, not `16`.
+2. Upgrading sid:2026122702 to rev:3 (`flow:established,to_server; dsize:16; stream_size:client,=,17; content:"|10 00 00 00|"; depth:4; content:"|00|"; offset:13; depth:1;`) restored full detection: 275 alerts = 138 original outbound handshakes (69 to 192.0.2.123:80 + 69 to 192.0.2.123:443) plus 137 FakeNet-NG WinDivert local NAT duplicates (192.168.153.128:80/443), with 0 false positives across all 518 HTTP transactions and 156 TLS sessions in the capture.
+3. In production deployments with `EXTERNAL_NET: "!$HOME_NET"`, only external-bound handshakes trigger (138 alerts on this trace), and optional `threshold:type both, track by_src, count 3, seconds 60;` collapses repeated periodic beacons to 10 high-signal alerts.

@@ -1,0 +1,35 @@
+Sigma Detection Validation via Chainsaw 2.16.4 against Run-3 EVTX (5 files, 28.3 MiB)
+Mapping: ~/.local/share/chainsaw/mappings/sigma-event-logs-all.yml
+Total Detections Matched: 17
+
+Hits per rule:
+  - BYOVD Vulnerable Kernel Driver Loaded (RCFlCtrl / ardrv Hash or Extensionless Temp Path): 1 hit(s)
+  - Suspicious Kernel Mode Driver Service Installed from User Temp or Named RCFlCtrl/ardrv: 1 hit(s)
+  - Unsigned EnCRaSHreP.dll Side-Loading via Legitimate Evernote Binary: 3 hit(s)
+  - Winos 4.0 Case 1 C2 and Stage-3 Alibaba Cloud OSS DNS Queries: 2 hit(s)
+  - Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution: 6 hit(s)
+  - Winos 4.0 Loader Temp Driver Staging (.Qt5Xml) and Public Hidden Directory Creation: 4 hit(s)
+
+Detailed Matched Events (Redacted Lab Host/User):
+  [2026-12-18T03:00:59.909473+00:00] Provider=Microsoft-Windows-Sysmon EID=7 RecordID=4688 Rule="Unsigned EnCRaSHreP.dll Side-Loading via Legitimate Evernote Binary" Actor="E:\JJHWG6500Z.exe" Detail="E:\encrashrep.dll"
+  [2026-12-18T03:01:02.066874+00:00] Provider=Microsoft-Windows-Sysmon EID=11 RecordID=4709 Rule="Winos 4.0 Loader Temp Driver Staging (.Qt5Xml) and Public Hidden Directory Creation" Actor="E:\JJHWG6500Z.exe" Detail="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468"
+  [2026-12-18T03:01:02.076228+00:00] Provider=Microsoft-Windows-Sysmon EID=11 RecordID=4710 Rule="Winos 4.0 Loader Temp Driver Staging (.Qt5Xml) and Public Hidden Directory Creation" Actor="E:\JJHWG6500Z.exe" Detail="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ENCrAsHReP.Dll"
+  [2026-12-18T03:01:02.110935+00:00] Provider=Microsoft-Windows-Sysmon EID=11 RecordID=4718 Rule="Winos 4.0 Loader Temp Driver Staging (.Qt5Xml) and Public Hidden Directory Creation" Actor="E:\JJHWG6500Z.exe" Detail="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe"
+  [2026-12-18T03:01:03.093975+00:00] Provider=Microsoft-Windows-Sysmon EID=1 RecordID=4909 Rule="Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution" Actor="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe" Detail=""C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe" "
+  [2026-12-18T03:01:03.245253+00:00] Provider=Microsoft-Windows-Sysmon EID=7 RecordID=4915 Rule="Unsigned EnCRaSHreP.dll Side-Loading via Legitimate Evernote Binary" Actor="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe" Detail="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ENCrAsHReP.Dll"
+  [2026-12-18T03:01:15.910022+00:00] Provider=Microsoft-Windows-Sysmon EID=11 RecordID=5022 Rule="Winos 4.0 Loader Temp Driver Staging (.Qt5Xml) and Public Hidden Directory Creation" Actor="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe" Detail="C:\Users\<ANALYST_USER>\AppData\Local\Temp\661838338283776588488592.Qt5Xml"
+  [2026-12-18T03:01:15.921483+00:00] Provider=Service Control Manager EID=7045 RecordID=1403 Rule="Suspicious Kernel Mode Driver Service Installed from User Temp or Named RCFlCtrl/ardrv" Actor="RCFlCtrl" Detail="C:\Users\<ANALYST_USER>\AppData\Local\Temp\661838338283776588488592"
+  [2026-12-18T03:01:15.991320+00:00] Provider=Microsoft-Windows-Sysmon EID=6 RecordID=5033 Rule="BYOVD Vulnerable Kernel Driver Loaded (RCFlCtrl / ardrv Hash or Extensionless Temp Path)" Actor="" Detail="C:\Users\<ANALYST_USER>\AppData\Local\Temp\661838338283776588488592"
+  [2026-12-18T03:01:20.705626+00:00] Provider=Microsoft-Windows-Sysmon EID=1 RecordID=5056 Rule="Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution" Actor="C:\Windows\SysWOW64\rundll32.exe" Detail=""C:\Windows\SYSWOW64\RUNDLL32.EXE"  "C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ENCRASHREP.dll",_MicrosoftEdgeUpdateCore@16 "C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe""
+  [2026-12-18T03:01:20.780840+00:00] Provider=Microsoft-Windows-Sysmon EID=7 RecordID=5057 Rule="Unsigned EnCRaSHreP.dll Side-Loading via Legitimate Evernote Binary" Actor="C:\Windows\SysWOW64\rundll32.exe" Detail="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ENCrAsHReP.Dll"
+  [2026-12-18T03:01:22.734913+00:00] Provider=Microsoft-Windows-Sysmon EID=22 RecordID=5069 Rule="Winos 4.0 Case 1 C2 and Stage-3 Alibaba Cloud OSS DNS Queries" Actor="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe" Detail="shjwnq.cc"
+  [2026-12-18T03:02:22.571275+00:00] Provider=Microsoft-Windows-Sysmon EID=1 RecordID=5708 Rule="Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution" Actor="C:\Windows\SysWOW64\cmd.exe" Detail="C:\Windows\system32\cmd.exe /c "C:\Users\<ANALYST_USER>\AppData\Local\Temp\~71931576769236468799629689296843.Bat""
+  [2026-12-18T03:02:22.874798+00:00] Provider=Microsoft-Windows-Sysmon EID=22 RecordID=5711 Rule="Winos 4.0 Case 1 C2 and Stage-3 Alibaba Cloud OSS DNS Queries" Actor="C:\Users\Public\@@@yZqtgPePhS'~])=(,`]+8463443468\ts_submit_job_with_try.exe" Detail="sharenlaona147258.oss-ap-northeast-1.aliyuncs.com"
+  [2026-12-18T03:03:22.730113+00:00] Provider=Microsoft-Windows-Sysmon EID=1 RecordID=6069 Rule="Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution" Actor="C:\Windows\SysWOW64\cmd.exe" Detail="C:\Windows\system32\cmd.exe /c "C:\Users\<ANALYST_USER>\AppData\Local\Temp\~33122328831184483658366512873679.Bat""
+  [2026-12-18T03:04:22.956509+00:00] Provider=Microsoft-Windows-Sysmon EID=1 RecordID=6420 Rule="Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution" Actor="C:\Windows\SysWOW64\cmd.exe" Detail="C:\Windows\system32\cmd.exe /c "C:\Users\<ANALYST_USER>\AppData\Local\Temp\~73936778988338444246361241993172.Bat""
+  [2026-12-27T04:20:22.301752+00:00] Provider=Microsoft-Windows-Sysmon EID=1 RecordID=8962 Rule="Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution" Actor="C:\Windows\SysWOW64\cmd.exe" Detail="C:\Windows\system32\cmd.exe /c "C:\Users\<ANALYST_USER>\AppData\Local\Temp\~46296626412758741312873142484343.Bat""
+
+---
+Cross-Run Validation against Run-4 & Run-5 Isolated Verification EVTX (Randomized Stage-2 Filename: CFDictionary.GetBoolean.exe):
+- Run-4 (`dynamic_run4_verify/Sysmon_Run4.evtx` + `System_Run4.evtx`): 14 matched detection groups across all 6 Sigma rules (0 FP).
+- Run-5 (`dynamic_run5_verify/Sysmon_Run5_Watchdog.evtx` + `System_Run5_Watchdog.evtx`): 15 matched detection groups across all 6 Sigma rules (0 FP), confirming rules remain resilient to randomized Stage-2 executable names and watchdog respawns.

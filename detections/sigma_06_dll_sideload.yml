@@ -1,0 +1,23 @@
+title: Unsigned EnCRaSHreP.dll Side-Loading via Legitimate Evernote Binary
+id: 8f52d190-a4c3-4e11-9d2e-7b6a10c548ef
+status: experimental
+description: Detects loading of an unsigned encrashrep.dll image (or known Case 1 loader SHA-256) via DLL side-loading.
+author: h4dh3s
+date: 2026-12-27
+tags:
+    - attack.stealth
+    - attack.execution
+    - attack.t1574.001
+logsource:
+    category: image_load
+    product: windows
+detection:
+    sel_unsigned_dll:
+        ImageLoaded|endswith: '\encrashrep.dll'
+        Signed: 'false'
+    sel_known_hash:
+        Hashes|contains: 'SHA256=7A22CF082EDB61F8FA6ADD00C5B8FABE265A41D086C110D5E6BFD4B75B7CC2DB'
+    condition: sel_unsigned_dll or sel_known_hash
+falsepositives:
+    - None expected; legitimate Evernote Crash Reporter binaries are signed by Evernote Corp.
+level: critical

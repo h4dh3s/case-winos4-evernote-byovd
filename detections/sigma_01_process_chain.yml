@@ -1,0 +1,37 @@
+title: Winos 4.0 Loader Staging, CMSTPLUA UAC Bypass, and Rundll32 Watchdog Execution
+id: 9b2e4c10-32a8-4b71-9c44-8f1a73e90211
+status: experimental
+description: Detects Case 1 Winos 4.0 loader post-sideloading execution chain including CMSTPLUA COM Elevation UAC bypass spawning executables from C:\Users\Public\, SysWOW64 rundll32 _MicrosoftEdgeUpdateCore@16 watchdog, and cmd.exe execution of temporary batch payloads from C:\Users\Public\@@@*.
+author: h4dh3s
+date: 2026-12-27
+modified: 2026-12-27
+tags:
+    - attack.privilege-escalation
+    - attack.stealth
+    - attack.execution
+    - attack.t1548.002
+    - attack.t1218.011
+    - attack.t1059.003
+    - attack.t1036.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    sel_rundll_watchdog:
+        Image|endswith: '\SysWOW64\rundll32.exe'
+        CommandLine|contains|all:
+            - '_MicrosoftEdgeUpdateCore@16'
+            - 'C:\Users\Public\'
+    sel_cmstplua_public_child:
+        ParentImage|endswith: '\dllhost.exe'
+        ParentCommandLine|contains: '{3E5FC7F9-9A51-4367-9063-A120244FBEC7}'
+        Image|startswith: 'C:\Users\Public\'
+    sel_temp_random_bat:
+        ParentImage|startswith: 'C:\Users\Public\@@@'
+        Image|endswith: '\cmd.exe'
+        CommandLine|contains: '\AppData\Local\Temp\~'
+        CommandLine|endswith: '.Bat"'
+    condition: sel_rundll_watchdog or sel_cmstplua_public_child or sel_temp_random_bat
+falsepositives:
+    - None expected; legitimate Microsoft Edge Update does not run from C:\Users\Public\ via SysWOW64 rundll32.exe.
+level: critical

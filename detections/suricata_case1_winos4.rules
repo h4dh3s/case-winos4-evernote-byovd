@@ -1,0 +1,20 @@
+# Suricata 7.0 Network Detection Rules - Case 1 (Winos 4.0 / Evernote Side-Loading Loader)
+# Note: Domains and URIs are intentionally NOT defanged for direct IDS deployment.
+# Validation: Syntax-checked (`suricata -T`: 4 loaded, 0 failed) and executed directly with
+# Suricata 7.0.10 RELEASE against Run-3 PCAP (packets_20261218_100033.pcap, 11,766 packets).
+
+alert dns $HOME_NET any -> any 53 (msg:"MALWARE Winos4.0 Case 1 C2 Domain DNS Query (shjwnq.cc)"; dns.query; content:"shjwnq.cc"; endswith; nocase; bsize:9; reference:url,https://attack.mitre.org/techniques/T1095/; classtype:trojan-activity; sid:2026122701; rev:2;)
+
+# Tightened & verified on Suricata 7.0.10 RELEASE (rev:3):
+# - Uses `stream_size:client,=,17` (1-byte TCP SYN + 16-byte client handshake payload) instead of `=16`
+#   and removes `app-layer-protocol:!http/!tls` (which prevented firing while `app_proto` is still UNKNOWN
+#   on the initial 16-byte packet).
+# - Adds protocol-invariant byte `|00|` at offset 13 (derived from 0x10002280 C2 packet encoder).
+# - Scored 275 alerts (138 original + 137 FakeNet local NAT duplicates) and 0 FP across 518 HTTP & 156 TLS flows.
+# - Enterprise deployments may optionally append `threshold:type both, track by_src, count 3, seconds 60;`
+#   to trigger exclusively on periodic beaconing.
+alert tcp $HOME_NET any -> $EXTERNAL_NET [80,443] (msg:"HUNTING Winos4.0 Suspected 16-Byte Binary C2 Handshake on Web Port"; flow:established,to_server; dsize:16; stream_size:client,=,17; content:"|10 00 00 00|"; depth:4; content:"|00|"; offset:13; depth:1; reference:url,https://attack.mitre.org/techniques/T1095/; classtype:trojan-activity; sid:2026122702; rev:3;)
+
+alert tls $HOME_NET any -> $EXTERNAL_NET 443 (msg:"MALWARE Winos4.0 Case 1 Alibaba Cloud OSS Stage-3 Bucket TLS SNI (sharenlaona147258)"; tls.sni; content:"sharenlaona147258.oss-ap-northeast-1.aliyuncs.com"; endswith; nocase; bsize:49; reference:url,https://attack.mitre.org/techniques/T1105/; classtype:trojan-activity; sid:2026122703; rev:2;)
+
+alert dns $HOME_NET any -> any 53 (msg:"MALWARE Winos4.0 Case 1 Alibaba Cloud OSS Stage-3 Bucket DNS Query (sharenlaona147258)"; dns.query; content:"sharenlaona147258.oss-ap-northeast-1.aliyuncs.com"; endswith; nocase; bsize:49; reference:url,https://attack.mitre.org/techniques/T1105/; classtype:trojan-activity; sid:2026122704; rev:1;)

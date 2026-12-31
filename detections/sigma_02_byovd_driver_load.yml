@@ -1,0 +1,29 @@
+title: BYOVD Vulnerable Kernel Driver Loaded (RCFlCtrl / ardrv Hash or Extensionless Temp Path)
+id: 6e14c8a2-7f90-4a12-9b34-21d8f40e11c3
+status: experimental
+description: Detects kernel-mode loading of vulnerable signed BYOVD drivers RCFlCtrl.sys (SGA Solutions) or ardrv.sys (OPSWAT) by SHA-256/Imphash regardless of filename obfuscation, or loading of kernel drivers directly from user AppData Temp without a .sys extension.
+author: h4dh3s
+date: 2026-12-27
+tags:
+    - attack.privilege-escalation
+    - attack.defense-impairment
+    - attack.t1068
+    - attack.t1685
+logsource:
+    category: driver_load
+    product: windows
+detection:
+    sel_known_hashes:
+        Hashes|contains:
+            - 'SHA256=04BDCD0C70FB07E1C551BE3078CF0E82CF53DD4DBA3752B74E5DB4A715933D16'
+            - 'IMPHASH=E6952BF01526FCB4C51DE27A2DD72F93'
+            - 'SHA256=6B208CE68BA3F6C788BD89BA677EBF1C2407A55F9F43A42EA7207635634BAF66'
+            - 'IMPHASH=04BECF2AED91570C44993F040922303D'
+    sel_temp_driver_no_ext:
+        ImageLoaded|contains: '\AppData\Local\Temp\'
+    filter_sys_ext:
+        ImageLoaded|endswith: '.sys'
+    condition: sel_known_hashes or (sel_temp_driver_no_ext and not filter_sys_ext)
+falsepositives:
+    - Legitimate installations of SGA Solutions RedCastle or OPSWAT AppRemover in environments explicitly deploying those products.
+level: critical
